@@ -1,0 +1,326 @@
+@charset "utf-8";
+/* CSS Document */
+/*預設字型:Titillium Web,font-family:'Titillium Web', sans-serif; 400(Regular),600(SemiBold),700(Bold)*/
+@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
+
+:root { 
+--main_color:#00aaea;
+--hover_color:#d7001b;
+--feature_color:#868f0a;
+--spotlight_color:#d07e18;
+--rnd_color:#db5e66;
+--collab_color:#0071bc;
+--activity_color:#90528e;
+--special_color:#6a3906;
+--outlook_color:#008378 ;
+--DFLT_trans:all 0.3s ease;
+}
+
+/* CSS Reset */
+html, body, div, span, applet, object, iframe, form,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, 
+em, img, q, strong, sub, sup,
+dl, dt, dd, ol, ul, li { margin:0; padding:0; }
+html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, font, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td, textarea, input, button, header, footer, section, nav, main, figcaption, figure { box-sizing:border-box; }
+img { border:0; }
+ul, ol { list-style:none; }
+table { border-collapse:collapse; border-spacing:0; }
+sub, sup { line-height:1em; }
+
+select, input, textarea, button { font-size:1rem; }
+input[type="button"], 
+input[type="submit"], 
+input[type="reset"], 
+input[type="file"], 
+input[type="checkbox"], 
+input[type="radio"], 
+select, button { cursor:pointer; }
+input[type="text"], 
+input[type="password"], 
+input[type="number"], 
+input[type="date"], 
+input[type="month"], 
+input[type="week"], 
+input[type="time"], 
+input[type="datetime-local"],
+input[type="email"], 
+input[type="search"], 
+input[type="tel"], 
+input[type="url"],
+input[type="color"], 
+input[type="hidden"], 
+input[type="range"] { padding:0; margin:0; }
+input[type="checkbox"], input[type="radio"] { margin-right:10px; margin-left:0; margin-top:0; margin-bottom:0; vertical-align:middle; }
+button { padding:0; transition:var(--DFLT_trans); }
+/*ios樣式清除*/
+input[type="button"], input[type="submit"], input[type="reset"], button {
+	background-color:transparent; border:none; margin:0px;
+	background: -ms-linear-gradient(top, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 100%);
+	background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 100%);
+	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00ffffff', endColorstr='#00ffffff',GradientType=1 );
+	}
+
+/* 基本設定 */
+body, select, input, textarea, button { color:#333; font-family:'Titillium Web', '黑體-繁', 'Microsoft JhengHei', '微軟正黑體', sans-serif; font-optical-sizing:auto; }
+body {  
+	background-color:#fff; 
+	-webkit-overflow-scrolling:touch;	/*momentum-based scrolling*/
+	}
+#Wrap { height:100%; width:100%; position:relative; /*overflow:hidden;*/ }
+body.fixed { overflow:hidden; }
+/*@media (prefers-reduced-motion: no-preference) {
+:root { scroll-behavior:smooth; }
+}*/
+
+/* 連結 */
+a { text-decoration:underline; text-underline-offset:5px; color:var(--main_color); transition:var(--DFLT_trans); }
+a:hover, a:focus { text-decoration:none; color:var(--hover_color); }
+a:focus, :focus { outline:2px dashed var(--hover_color); }
+a:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+outline: none;
+}
+
+/* 反選 */
+::selection{ background-color:var(--main_color); color:#fff; }
+
+/* 無障礙 */
+body, input, select, button { letter-spacing:0.025em; }
+p { margin-bottom:2em; }
+
+/* 頁籤共用 */
+.tabs_group .tab_cont .no_data { padding:10px 0; text-align:center; }
+
+/* 檔案下載圖示 */
+.file_ext { display:inline-block; position:relative; border-radius:4px; overflow:hidden; vertical-align:middle; }
+.file_ext::before { 
+	content:''; display:block; position:absolute; top:0; left:0; width:100%; height:100%; 
+	}
+	.file_csv::before { background-color:#589c00; }
+	.file_doc::before { background-color:#2372ba; }
+	.file_img::before { background-color:#5b2d8d; }
+	.file_mov::before { background-color:#c51700; }
+	.file_other::before { background-color:#919191; }
+	.file_pdf::before { background-color:#ea4c3a; }
+	.file_ppt::before { background-color:#dd5b26; }
+	.file_txt::before { background-color:#919191; }
+	.file_xls::before { background-color:#08743b; }
+	.file_xml::before { background-color:#157efb; }
+	.file_zip::before { background-color:#e67e22; }
+	.file_odt::before { background-color:#2372ba; }
+	.file_ods::before { background-color:#08743b; }
+	.file_odp::before { background-color:#dd5b26; }
+	.file_wmf::before { background-color:#2f5483; }
+	.file_dwg::before { background-color:#2f5483; }
+.file_ext::after { 
+	content:''; display:block; position:absolute; top:0; left:0; width:100%; height:100%;
+	background-repeat:no-repeat; background-position:center center; background-size:cover; 
+	}
+	.file_csv::after { background-image:url("../images/file_ext/csv.png"); }
+	.file_doc::after { background-image:url("../images/file_ext/doc.png"); }
+	.file_img::after { background-image:url("../images/file_ext/img.png"); }
+	.file_mov::after { background-image:url("../images/file_ext/mov.png"); }
+	.file_other::after { background-image:url("../images/file_ext/other.png"); }
+	.file_pdf::after { background-image:url("../images/file_ext/pdf.png"); }
+	.file_ppt::after { background-image:url("../images/file_ext/ppt.png"); }
+	.file_txt::after { background-image:url("../images/file_ext/txt.png"); }
+	.file_xls::after { background-image:url("../images/file_ext/xls.png"); }
+	.file_xml::after { background-image:url("../images/file_ext/xml.png"); }
+	.file_zip::after { background-image:url("../images/file_ext/zip.png"); }
+	.file_odt::after { background-image:url("../images/file_ext/odt.png"); }
+	.file_ods::after { background-image:url("../images/file_ext/ods.png"); }
+	.file_odp::after { background-image:url("../images/file_ext/odp.png"); }
+	.file_wmf::after { background-image:url("../images/file_ext/wmf.png"); }
+	.file_dwg::after { background-image:url("../images/file_ext/dwg.png"); }
+
+
+/*----------------------------------------------------------------------*/
+/* Header */
+#Header { position:relative; z-index:10002; background-color:#fff; box-shadow:0 0 25px rgba(0, 0, 0, 0.15); }
+	@media screen and (max-width: 639px) {
+	#Header { padding-left:10px; padding-right:10px; }
+	}
+	@media screen and (min-width: 640px) and (max-width: 1023px) {
+	#Header { padding-left:20px; padding-right:20px; }
+	}
+	@media screen and (min-width: 1024px) {
+	#Header { padding-left:40px; padding-right:40px; }
+	}
+#Header > div { display:flex; justify-content:space-between; align-items:center; max-width:1600px; margin:0 auto; padding:1.25vw 0; }
+	@media screen and (max-width: 767px) {
+	#Header > div { flex-wrap:wrap; }
+	}
+
+/* logo */
+#Header .logo { height:100%; }
+#Header .logo h1, #Header .logo a { width:inherit; height:inherit; }
+#Header .logo a { display:flex; align-items:center; justify-content:center; text-decoration:none; }
+#Header .logo a img { display:block; max-width:100%; max-height:100%; }
+	@media screen and (max-width: 1023px) {
+	#Header .logo { width:200px; padding:5px 0; margin:0 auto; }
+	}
+	@media screen and (min-width: 1024px) {
+	#Header .logo { margin-right:20px; padding:10px 0; }
+	}
+		@media screen and (min-width: 1024px) and (max-width: 1279px) {
+		#Header .logo { width:240px; }
+		}
+		@media screen and (min-width: 1280px) {
+		#Header .logo { width:340px; }
+		}
+
+
+/*----------------------------------------------------------------------*/
+/* Menu */
+/* 先隱藏子選單,等網頁載入完畢後再顯示 */
+#Menu .superfish { /*overflow:hidden;*/ z-index:10001; }
+#Menu .superfish.sf-js-enabled { overflow:visible; }
+
+#Menu { width:100%; max-width:780px; }
+#Menu .menu_list {  display:flex; align-items:center; justify-content:space-between; position:relative; }
+#Menu .menu_list li {  }
+#Menu .menu_list a { display:block; text-align:left; color:#333; text-decoration:none; position:relative; }
+
+#Menu .menu_list > li {  }
+#Menu .menu_list > li > a { font-weight:600; line-height:1.5em; }
+#Menu .menu_list > li > a:hover, 
+#Menu .menu_list > li > a:focus, 
+#Menu .menu_list > li.sfHover > a, #Menu .menu_list > li.selected > a { color:var(--main_color); }
+
+@media screen and (max-width: 767px) {
+#Menu { margin-top:20px; }
+#Menu .menu_list { flex-wrap:wrap; }
+#Menu .menu_list > li > a { font-size:1.25rem; line-height:2em; }
+}
+	@media screen and (max-width: 539px) {
+	#Menu .menu_list > li { width:50%; }
+	#Menu .menu_list > li > a { width:100%; text-align:center; }
+	}
+
+@media screen and (min-width: 768px) {
+#Menu { margin-left:60px; }
+}
+	@media screen and (min-width: 768px) and (max-width: 1279px) {
+	#Menu .menu_list > li > a { font-size:1.125rem; }
+	}
+	@media screen and (min-width: 1280px) {
+	#Menu .menu_list > li > a { font-size:1.375rem; }
+	}
+
+
+/*----------------------------------------------------------------------*/
+/* Center */
+#Center { position:relative; }
+#Center::after { content:''; display:block; clear:both; }
+
+
+/*----------------------------------------------------------------------*/
+/* Btn Top */
+.BtnTop { text-align:center; z-index:10002; position:fixed; bottom:5px; right:5px; }
+.BtnTop a { 
+	display:block; width:48px; height:48px; padding-top:12px; background-color:#595959; overflow:hidden; position:relative; 
+	font-size:0.75rem; color:#fff; line-height:36px; text-decoration:none;
+	}
+.BtnTop a:hover, .BtnTop a:focus { background-color:var(--main_color); color:#fff; }
+.BtnTop a::before {
+	content:''; position:absolute; top:14px; left:50%; width:8px; height:8px; margin-left:-5px; border-top:1px solid #fff; border-left:1px solid #fff;
+	transition:var(--DFLT_trans); transform:rotate(45deg);
+	}
+
+
+/*----------------------------------------------------------------------*/
+/* Footer */
+#Footer { margin-top:100px; position:relative; }
+#Footer .footer_content { background-color:#f2f2f2; font-size:1.0625rem; }
+	@media screen and (max-width: 639px) {
+	#Footer .footer_content { padding-left:10px; padding-right:10px; padding-top:15px; padding-bottom:15px; }
+	}
+	@media screen and (min-width: 640px) and (max-width: 1023px) {
+	#Footer .footer_content { padding-left:20px; padding-right:20px; padding-top:20px; padding-bottom:20px; }
+	}
+	@media screen and (min-width: 1024px) {
+	#Footer .footer_content { padding-left:40px; padding-right:40px; padding-top:40px; padding-bottom:40px; }
+	}
+#Footer .footer_content > div { max-width:1600px; margin:0 auto; display:flex; justify-content:space-between; }
+	@media screen and (max-width: 767px) {
+	#Footer .footer_content > div { flex-wrap:wrap; }
+	}
+	@media screen and (min-width: 768px) {
+	
+	}
+#Footer .footer_content a { display:inline-block; }
+#Footer .footer_content > div > div { padding-top:15px; padding-bottom:15px; }
+
+@media screen and (min-width: 768px) {
+#Footer .site_title { width:50%; padding-right:80px; border-right:2px solid #acacac; }
+}
+#Footer .site_title .logo { max-width:180px; width:100%; }
+#Footer .site_title .logo img { display:block; max-width:100%; max-height:100%; }
+#Footer .site_title .desc { line-height:1.25em; }
+	@media screen and (max-width: 1023px) {
+	#Footer .site_title .desc { margin-top:25px; }
+	}
+	@media screen and (min-width: 1024px) and (max-width: 1599px) {
+	#Footer .site_title .desc { margin-top:2.5vw; }
+	}
+	@media screen and (min-width: 1600px) {
+	#Footer .site_title .desc { margin-top:40px; }
+	}
+
+
+@media screen and (min-width: 768px) {
+#Footer .contact_info { width:50%; padding-left:80px; }
+}
+#Footer .footer_menu { display:flex; margin:12px 0; line-height:1.25em; }
+#Footer .footer_menu li { position:relative; padding:0 15px; }
+#Footer .footer_menu li::after { 
+	content:''; display:block; position:absolute; top:50%; right:0; height:16px; margin-top:-8px; border-right:1px solid #333; 
+	}
+#Footer .footer_menu li:first-child { padding-left:0; }
+#Footer .footer_menu li:last-child { padding-right:0; }
+#Footer .footer_menu li:last-child::after { display:none; }
+#Footer .footer_menu a { display:block; line-height:1.5em; color:#333; font-weight:600; text-decoration:none; }
+#Footer .footer_menu a:hover, #Footer .footer_menu a:focus { color:var(--main_color); }
+
+#Footer .site_info li { display:flex; align-items:flex-start; margin:12px 0; line-height:1.25em; }
+#Footer .site_info li .label { flex:0 0 auto; width:4em; margin-right:5px; font-weight:700; font-size:0.875rem; }
+	@media screen and (max-width: 479px) {
+	#Footer .site_info li { flex-wrap:wrap; }
+	#Footer .site_info li .label { width:100%; }
+	}
+
+#Footer .copyright { background-color:#595959; padding-top:18px; padding-bottom:18px; font-size:1.0625rem; color:#fff; line-height:1.25em; text-align:center; }
+	@media screen and (max-width: 639px) {
+	#Footer .copyright { padding-left:10px; padding-right:10px; padding-bottom:60px; }
+	}
+	@media screen and (min-width: 640px) and (max-width: 1023px) {
+	#Footer .copyright { padding-left:20px; padding-right:20px; }
+	}
+	@media screen and (min-width: 1024px) {
+	#Footer .copyright { padding-left:40px; padding-right:40px; }
+	}
+#Footer .copyright > div { max-width:1600px; margin:0 auto; }
+
+
+/*----------------------------------------------------------------------*/
+/*測試用menu*/
+.ifun_text_menu { position:fixed; top:0; left:0; z-index:100000; }
+.ifun_text_menu ul { box-sizing: content-box; }
+.ifun_text_menu a { display:block; text-decoration:none; }
+.ifun_text_menu li:hover > a { color:red; }
+.ifun_text_menu > ul > li > a { text-indent:-10000px; width:20px; height:20px; }
+
+.ifun_text_menu > ul ul { display:none; position:absolute; width:150px; border:1px solid #ccc; }
+	.ifun_text_menu ul ul ul ul { width:200px; }
+.ifun_text_menu > ul ul::before { 
+	content:''; display:block; position:absolute; top:12px; left:-12px; width:5px; height:5px;
+	border-left:1px solid #999; border-top:1px solid #999;
+	transform: rotate(135deg);
+	}
+	.ifun_text_menu li:hover > ul::before { border-color:red; }
+.ifun_text_menu > ul > li > ul { top:20px; left:0; }
+.ifun_text_menu > ul > li > ul ul { top:-1px; left:150px; }
+.ifun_text_menu > ul li:hover > ul { display:block; } 
+.ifun_text_menu > ul ul li { background-color:rgba(255,255,255,0.85); position:relative; }
+.ifun_text_menu > ul ul a { padding:6px 10px; line-height:125%; font-size:0.875rem; color:#2a2a2a; }

@@ -1,0 +1,52 @@
+@charset "utf-8";
+
+/*----------------------------------------------------------------------*/
+/*for PDF 輸出用*/
+/*PDF輸出似乎對於display:flex的支援度低，請改用float:left搭配clear:left使用*/
+/*因為客戶對於版面較要求，請適當加上break-inside:avoid以避免PDF輸出造成物件的裁切，特別是圖片*/
+#Header, #Footer, #ColumnLeft, 
+.IndexCoverStory .other_issues,
+.BtnTop, .prevNextLink, .ContactUs, .RelatedArticles, .InThisIssue,
+.XmdocMsgCont .text_wrap_img .media_wrap a::after { display:none; }
+#Content > div, #ColumnCenter { max-width:none !important; }
+
+.IndexCoverStory .img { width:35%; }
+.IndexCoverStory .cont { width:65%; padding-left:30px; }
+.IndexCoverStory .cover_line h2 { font-size:2.25rem; }
+.IndexCoverStory .cover_story { font-size:1rem; }
+
+.index_contents_list .item { float:left; width:33.3333%; break-inside:avoid; }
+.index_contents_list .item:nth-child(3n + 4) { clear:left; }
+.index_contents_list .item:nth-child(-n + 3) { margin-top:2.25vw; }
+.index_contents_list .item .cont { padding:10px 0 0 0; }
+.index_contents_list .item .title a { font-size:1.25rem; }
+.index_contents_list .item .desc { margin-top:5px; font-size:0.875rem; }
+
+#Content { padding-top:20px; }
+#ColumnCenter { padding-right:0 !important; }
+
+.ArticleContent { border-bottom:0; }
+.ArticleTitle { font-size:2.25rem; }
+.ArticleTitle .subtitle { font-size:1.375rem; }
+.XmdocMsgCont { font-size:1.125rem; }
+.XmdocMsgCont .section_title { font-size:1.625rem; }
+.XmdocMsgCont .text_wrap_img {  }
+.XmdocMsgCont .text_wrap_img .text_wrap .title { font-size:1.25rem; }
+.XmdocMsgCont .text_wrap_img .text_wrap .source { font-size:0.875rem; }
+.XmdocMsgCont .text_wrap_img figcaption { font-size:0.875rem; }
+.XmdocMsgCont .text_wrap_img.gallery .img_wrap figure { float:left; padding-left:5px; padding-right:5px; }
+	.XmdocMsgCont .text_wrap_img.gallery.img-3pic .img_wrap figure { width:33.3333%; }
+	.XmdocMsgCont .text_wrap_img.gallery.img-4pic .img_wrap figure { width:25%; }
+	.XmdocMsgCont .text_wrap_img.gallery.img-5pic .img_wrap figure { width:20%; }
+.XmdocMsgCont .text_wrap_img.gallery .img_wrap::after { content:''; display:block; clear:left; }
+.XmdocMsgCont .text_wrap_img.align_left { break-inside:avoid; }
+.XmdocMsgCont .text_wrap_img.align_left .img_wrap { max-width:36%; }
+.XmdocMsgCont .text_wrap_img.align_right { break-inside:avoid; }
+.XmdocMsgCont .text_wrap_img.align_right .img_wrap { max-width:36%; }
+.XmdocMsgCont .intro_section .title { font-size:1.375rem; }
+.XmdocMsgCont .contents_menu dt { font-size:1.375rem; }
+
+.related_sites_grid { grid-template-columns:1fr 1fr 1fr; }
+.related_sites_grid a { max-width:200px; height:80px; }
+.office_grid .world_map { min-height:100px; aspect-ratio:2; }
+.related_sites { margin-top:20px; }
