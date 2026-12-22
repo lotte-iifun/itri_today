@@ -60,7 +60,7 @@ $(document).ready(function() {
 </script>
 <!-- InstanceEndEditable -->
 <link href="layout/en/css/pdf_print.css" rel="stylesheet" type="text/css" /><!-- 輸出PDF時用的css -->
-<link href="layout/en/css/print.css" rel="stylesheet" type="text/css" media="print" /><!-- print.css跟pdf_print.css的內容一樣 -->
+<link href="layout/en/css/print.css" rel="stylesheet" type="text/css" media="print" />
 </head>
 
 <body>
@@ -101,32 +101,16 @@ $(document).ready(function() {
 					<div class="btn_sub"><a href="https://itriedm.itri.org/itri_a/Epaper_Index_Eng.aspx">Subscribe</a></div>
 				</div>
 			</div>
+			<div class="scroll-to-aticles"><a href="#table-of-contents">Scroll to Articles</a></div>
 		</div></section>
 		
 		<section class="IndexSection IndexContents"><div>
-			<div class="section_title"><h2>spotlight</h2></div>
+			<div class="section_title" id="table-of-contents"><h2>Articles</h2></div>
 			<div class="index_contents_list">
-				<div class="item spotlight">
-					<div class="cat">Spotlight</div>
-					<div class="img" style="background-image: url(layout/en/images/unit_01/01-1-1.jpg)"></div>
-					<div class="cont">
-						<div class="title"><a href="content/en/unit_01-1.html">ITRI Puts Next-Generation Connectivity and Intelligent Systems to Work</a></div>
-						<div class="desc">Smarter communications networks can recover faster after disruptions, while autonomous drones can complete warehouse inspections in hours instead of days. These applications illustrate ITRI’s work to integrate software, hardware, and AI into practical solutions for industry.</div>
-					</div>
-				</div>
-				
-				<div class="item spotlight">
-					<div class="cat">Spotlight</div>
-					<div class="img" style="background-image: url(layout/en/images/unit_01/01-2-1.jpg)"></div>
-					<div class="cont">
-						<div class="title"><a href="content/en/unit_01-2.html">ITRI Innovation Day Connects Cross-Domain Technologies with Industry Needs</a></div>
-						<div class="desc">Cooling high-power AI chips, detecting water leaks, and enabling robots to inspect hazardous environments require expertise across multiple disciplines. ITRI is integrating software, hardware, and AI to address these challenges while working with research organizations, startups, and industry to turn R&amp;D into practical applications.</div>
-					</div>
-				</div>
 				
 				<div class="item feature">
 					<div class="cat">Feature</div>
-					<div class="img" style="background-image: url(layout/en/images/unit_02/02-1-1.jpg)"></div>
+					<div class="img"><a style="background-image: url(layout/en/images/unit_02/02-1-1.jpg)" href="content/en/unit_02-1.html"></a></div>
 					<div class="cont">
 						<div class="title"><a href="content/en/unit_02-1.html">ITRI Wins Three R&amp;D 100 Awards</a></div>
 						<div class="desc">ITRI received three 2026 R&amp;D 100 Awards in Scottsdale, Arizona, in November. The winners are IonTwin, a digital twin for semiconductor ion implantation; N₂O-CAT: Low Temperature NOx Free N2O Abatement System; and Ubiquitous Network-Native Radar (UNR). The recognition marks ITRI’s 19th consecutive year of winning R&amp;D 100 Awards, with 72 awards in total. More than 90% of its award-winning technologies have been applied in industry.</div>
@@ -135,34 +119,52 @@ $(document).ready(function() {
 				
 				<div class="item feature">
 					<div class="cat">Feature</div>
-					<div class="img" style="background-image: url(layout/en/images/unit_02/02-2-5.jpg)"></div>
+					<div class="img"><a style="background-image: url(layout/en/images/unit_02/02-2-5.jpg)" href="content/en/unit_02-2.html"></a></div>
 					<div class="cont">
-						<div class="title"><a href="content/en/unit_02-2.html">IonTwin</a></div>
+						<div class="title"><a href="content/en/unit_02-2.html">IonTwin: Faster Ion Implantation Process Development</a></div>
 						<div class="desc">Semiconductor ion implantation, a critical process for modifying the electrical properties of silicon wafers, is essential to chip performance. Yet conventional Monte Carlo simulations, which track individual ions and their collisions in silicon, can take four to five hours per run in performance tests. Engineers must repeat the process to evaluate different implantation conditions and adjust recipes manually, while physical verification through wafer sampling adds further time and cost.</div>
 					</div>
 				</div>
 				
 				<div class="item feature">
 					<div class="cat">Feature</div>
-					<div class="img" style="background-image: url(layout/en/images/unit_02/02-3-2.jpg)"></div>
+					<div class="img"><a style="background-image: url(layout/en/images/unit_02/02-3-2.jpg)" href="content/en/unit_02-3.html"></a></div>
 					<div class="cont">
-						<div class="title"><a href="content/en/unit_02-3.html">Tackling a Potent Greenhouse Gas in Chipmaking</a></div>
+						<div class="title"><a href="content/en/unit_02-3.html">N₂O-CAT: Tackling a Potent Greenhouse Gas in Chipmaking</a></div>
 						<div class="desc">Nitrous oxide (N₂O), used in certain semiconductor manufacturing processes, is a potent greenhouse gas. Any N₂O released through exhaust systems can have a significant climate impact. However, conventional N₂O abatement systems may present an additional environmental challenge, as certain high-temperature treatment processes can generate nitrogen oxides (NOx), another type of air pollutant. To address these concerns, ITRI has developed an innovative system that effectively removes N₂O at relatively low temperatures without generating NOx.</div>
 					</div>
 				</div>
 				
 				<div class="item feature">
 					<div class="cat">Feature</div>
-					<div class="img" style="background-image: url(layout/en/images/unit_02/02-4-2.jpg)"></div>
+					<div class="img"><a style="background-image: url(layout/en/images/unit_02/02-4-2.jpg)" href="content/en/unit_02-4.html"></a></div>
 					<div class="cont">
-						<div class="title"><a href="content/en/unit_02-4.html">When Wireless Networks Become Sensors</a></div>
+						<div class="title"><a href="content/en/unit_02-4.html">UNR: When Wireless Networks Become Sensors</a></div>
 						<div class="desc">A person crossing a room leaves invisible traces in the wireless signals traveling between nearby devices. Those subtle changes can reveal presence, location, and movement. ITRI’s Ubiquitous Network-Native Radar (UNR) interprets these traces, enabling communication networks to sense their surroundings.</div>
 					</div>
 				</div>
 				
+				<div class="item spotlight">
+					<div class="cat">Spotlight</div>
+					<div class="img"><a style="background-image: url(layout/en/images/unit_01/01-2-1.jpg)" href="content/en/unit_01-2.html"></a></div>
+					<div class="cont">
+						<div class="title"><a href="content/en/unit_01-2.html">ITRI Innovation Day Connects Cross-Domain Technologies with Industry Needs</a></div>
+						<div class="desc">Cooling high-power AI chips, detecting water leaks, and enabling robots to inspect hazardous environments require expertise across multiple disciplines. ITRI is integrating software, hardware, and AI to address these challenges while working with research organizations, startups, and industry to turn R&amp;D into practical applications.</div>
+					</div>
+				</div>
+				
+				<div class="item spotlight">
+					<div class="cat">Spotlight</div>
+					<div class="img"><a style="background-image: url(layout/en/images/unit_01/01-1-1.jpg)" href="content/en/unit_01-1.html"></a></div>
+					<div class="cont">
+						<div class="title"><a href="content/en/unit_01-1.html">ITRI Puts Next-Generation Connectivity and Intelligent Systems to Work</a></div>
+						<div class="desc">Smarter communications networks can recover faster after disruptions, while autonomous drones can complete warehouse inspections in hours instead of days. These applications illustrate ITRI’s work to integrate software, hardware, and AI into practical solutions for industry.</div>
+					</div>
+				</div>
+
 				<div class="item rnd">
 					<div class="cat">R&amp;D Story</div>
-					<div class="img" style="background-image: url(layout/en/images/unit_03/03-1-3.jpg)"></div>
+					<div class="img"><a style="background-image: url(layout/en/images/unit_03/03-1-3.jpg)" href="content/en/unit_03-1.html"></a></div>
 					<div class="cont">
 						<div class="title"><a href="content/en/unit_03-1.html">A Reactor’s Second Purpose: Treating Cancer</a></div>
 						<div class="desc">In 1992, amid worldwide opposition to nuclear power, a research reactor at Taiwan’s National Tsing Hua University (NTHU) faced pressure to close. Seeking a new purpose for the reactor, NTHU scientists explored whether its neutrons could be used to treat cancer through boron neutron capture therapy (BNCT). More than three decades later, that research led to a cancer treatment system designed for hospitals.</div>
@@ -171,7 +173,7 @@ $(document).ready(function() {
 				
 				<div class="item collab">
 					<div class="cat">Collaboration</div>
-					<div class="img" style="background-image: url(layout/en/images/unit_04/04-1-1.jpg)"></div>
+					<div class="img"><a style="background-image: url(layout/en/images/unit_04/04-1-1.jpg)" href="content/en/unit_04-1.html"></a></div>
 					<div class="cont">
 						<div class="title"><a href="content/en/unit_04-1.html">6G-FORMOSA Brings Global Partners Together to Test 6G</a></div>
 						<div class="desc">ITRI has launched 6G-FORMOSA, a shared testbed to help companies develop and validate emerging 6G technologies for commercial deployment. Bringing together 18 partners across industry, academia, and research institutes from Taiwan and abroad, the platform combines Taiwan-developed technologies, equipment, and systems with international testing expertise and has already supported technical testing for 20 companies.</div>
@@ -180,7 +182,7 @@ $(document).ready(function() {
 				
 				<div class="item collab">
 					<div class="cat">Collaboration</div>
-					<div class="img" style="background-image: url(layout/en/images/unit_04/04-2-1.jpg)"></div>
+					<div class="img"><a style="background-image: url(layout/en/images/unit_04/04-2-1.jpg)" href="content/en/unit_04-2.html"></a></div>
 					<div class="cont">
 						<div class="title"><a href="content/en/unit_04-2.html">ITRI and ORE Catapult Deepen Offshore Wind Energy Partnership</a></div>
 						<div class="desc">ITRI has extended its green energy partnership with the UK’s Offshore Renewable Energy (ORE) Catapult through 2031. Building on five years of collaboration, the renewed partnership will advance floating offshore wind and AI-driven operations and maintenance (O&amp;M). The collaboration aligns with regional efforts toward net-zero emissions and supports Taiwan’s development as an Asia-Pacific hub for these technologies.</div>
@@ -189,7 +191,7 @@ $(document).ready(function() {
 				
 				<div class="item outlook">
 					<div class="cat">Technology Outlook</div>
-					<div class="img" style="background-image: url(layout/en/images/unit_05/05-1-1.jpg)"></div>
+					<div class="img"><a style="background-image: url(layout/en/images/unit_05/05-1-1.jpg)" href="content/en/unit_05-1.html"></a></div>
 					<div class="cont">
 						<div class="title"><a href="content/en/unit_05-1.html">Integration of Satellite and Mobile Networks–A Key Piece of the 6G Puzzle</a></div>
 						<div class="desc">The global communications industry is undergoing a dual transformation in architecture and expansion into space. As 5G commercialization is gradually maturing and competition over 6G standards is starting to unfold, different countries and industry players have shifted their focus from terrestrial optimization of bandwidth and latency to a broader vision of network coverage and footprint.</div>

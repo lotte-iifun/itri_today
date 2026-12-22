@@ -2,6 +2,10 @@
 /* CSS Document */
 /*預設字型:Titillium Web,font-family:'Titillium Web', sans-serif; 400(Regular),600(SemiBold),700(Bold)*/
 @import url('https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
+/*內文字型:Titillium Web,font-family:'Source Sans 3', sans-serif; 400(Regular),600(SemiBold),700(Bold)*/
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@700&display=swap');
 
 :root { 
 --main_color:#00aaea;
@@ -66,8 +70,9 @@ body {
 	background-color:#fff; 
 	-webkit-overflow-scrolling:touch;	/*momentum-based scrolling*/
 	}
-#Wrap { height:100%; width:100%; position:relative; /*overflow:hidden;*/ }
+#Wrap { height:100%; width:100%; position:relative;  /*overflow:hidden;*/ }
 body.fixed { overflow:hidden; }
+.tc { text-align:center; }
 /*@media (prefers-reduced-motion: no-preference) {
 :root { scroll-behavior:smooth; }
 }*/
@@ -88,9 +93,6 @@ outline: none;
 /* 無障礙 */
 body, input, select, button { letter-spacing:0.025em; }
 p { margin-bottom:2em; }
-
-/* 頁籤共用 */
-.tabs_group .tab_cont .no_data { padding:10px 0; text-align:center; }
 
 /* 檔案下載圖示 */
 .file_ext { display:inline-block; position:relative; border-radius:4px; overflow:hidden; vertical-align:middle; }
@@ -208,6 +210,27 @@ p { margin-bottom:2em; }
 	#Menu .menu_list > li > a { font-size:1.375rem; }
 	}
 
+/* 浮動效果 */
+@media screen and (min-width: 1024px) {
+.MenuFix #Wrap { padding-top:54px; }
+.MenuFix #Header { 
+	position:fixed; top:0; left:0; width:100%; height:54px;
+    box-shadow:0 10px 10px rgba(0,0,0,0.2);
+	animation:header 0.5s ease 1;
+	}
+.MenuFix #Header > div { padding:0; }
+.MenuFix #Header .logo { width:160px; }
+.MenuFix #Menu .menu_list > li > a { font-size:1.25rem; line-height:54px; }
+}
+	@-webkit-keyframes header{
+		0%{
+			top:-54px;
+		}
+		100%{
+			 top:0;
+		}
+	}
+
 
 /*----------------------------------------------------------------------*/
 /* Center */
@@ -217,7 +240,8 @@ p { margin-bottom:2em; }
 
 /*----------------------------------------------------------------------*/
 /* Btn Top */
-.BtnTop { text-align:center; z-index:10002; position:fixed; bottom:5px; right:5px; }
+.BtnTop { text-align:center; z-index:10002; position:fixed; bottom:5px; right:5px; opacity:0; transition:var(--DFLT_trans); }
+.MenuFix .BtnTop { opacity:1; }
 .BtnTop a { 
 	display:block; width:48px; height:48px; padding-top:12px; background-color:#595959; overflow:hidden; position:relative; 
 	font-size:0.75rem; color:#fff; line-height:36px; text-decoration:none;

@@ -1,6 +1,29 @@
 ﻿// JavaScript Document
 
 $(document).ready(function(){
+	// 浮動主選單
+	$(window).on('scroll resize', function(){
+		var scrollVal = $(this).scrollTop();
+		
+			if(scrollVal > 100) {
+				$('body').addClass('MenuFix')
+			}
+			else {
+				$('body').removeClass('MenuFix')
+			}
+		}).scroll();	// 觸發一次 scroll()
+	
+	
+	
+	$('.scroll-to-aticles').on('click', function(e) {
+		e.preventDefault(); // Prevent default anchor jump if using an <a> tag
+
+		$('html, body').animate({
+		scrollTop: $('#table-of-contents').offset().top
+		}, 800);
+	});
+	
+	
 	// editable_content的爆版預防
 	//除了table.img_grand之外,所有表格加上tableWrap
 	$('.XmdocMsgCont table').each(function(){

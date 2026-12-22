@@ -2,7 +2,6 @@
 
 /*----------------------------------------------------------------------*/
 /* 首頁 */
-.IndexSection { padding-left:40px; padding-right:40px; }
 @media screen and (max-width: 639px) {
 .IndexSection { padding-left:10px; padding-right:10px; }
 }
@@ -42,7 +41,9 @@
 	.IndexCoverStory .other_issues li.prev a::before { margin-right:5px; transform:rotate(-45deg); }
 	.IndexCoverStory .other_issues li.next a::before { margin-left:5px; transform:rotate(135deg); }
 .IndexCoverStory .other_issues li a:hover::before, .IndexCoverStory .other_issues li a:focus::before { border-color:var(--main_color); }
-.IndexCoverStory .cover_story { border-top:1px solid #d7d7d7; color:#666; font-size:1.0625rem; line-height:1.75em; }
+.IndexCoverStory .cover_story { 
+	border-top:1px solid #d7d7d7; color:#666; font-family:'Source Sans 3', sans-serif; font-size:1.0625rem; letter-spacing:0; line-height:1.75em; 
+	}
 .IndexCoverStory .btn_sub { display:inline-block; }
 .IndexCoverStory .btn_sub a { 
 	display:flex; align-items:center; border:1px solid var(--main_color); border-radius:1.1em; padding:0 1.5em;
@@ -96,6 +97,13 @@
 .IndexCoverStory .cover_story { margin-top:28px; padding-top:28px; }
 .IndexCoverStory .btn_sub { margin-top:28px; }
 }
+.IndexCoverStory .scroll-to-aticles { position:fixed; bottom:0; left:0; width:100%; text-align:center; transition:var(--DFLT_trans); }
+.IndexCoverStory .scroll-to-aticles a { 
+	display:block; background-color:#595959; padding:0 20px; 
+	color:#fff; line-height:40px; font-size:1.125rem; text-decoration:none; 
+	}
+.IndexCoverStory .scroll-to-aticles a:hover, .IndexCoverStory .scroll-to-aticles a:focus { background-color:var(--main_color); }
+.MenuFix .IndexCoverStory .scroll-to-aticles { opacity:0; }
 
 /* 當期文章 */
 @media screen and (max-width: 1023px) {
@@ -122,15 +130,17 @@
 	.index_contents_list .item.activity .cat { color:var(--activity_color); }
 	.index_contents_list .item.special .cat { color:var(--special_color); }
 	.index_contents_list .item.outlook .cat { color:var(--outlook_color); }
-.index_contents_list .item .img { aspect-ratio: 8 / 5; background-size:cover; position:relative; }
-.index_contents_list .item .img::before { content:''; display:block; position:absolute; top:0; left:0; width:6px; height:100%; }
-	.index_contents_list .item.feature .img::before { background-color:var(--feature_color); }
-	.index_contents_list .item.spotlight .img::before { background-color:var(--spotlight_color); }
-	.index_contents_list .item.rnd .img::before { background-color:var(--rnd_color); }
-	.index_contents_list .item.collab .img::before { background-color:var(--collab_color); }
-	.index_contents_list .item.activity .img::before { background-color:var(--activity_color); }
-	.index_contents_list .item.special .img::before { background-color:var(--special_color); }
-	.index_contents_list .item.outlook .img::before { background-color:var(--outlook_color); }
+.index_contents_list .item .img { position:relative; }
+.index_contents_list .item .img::after { content:''; display:block; position:absolute; top:0; left:0; width:6px; height:100%; }
+	.index_contents_list .item.feature .img::after { background-color:var(--feature_color); }
+	.index_contents_list .item.spotlight .img::after { background-color:var(--spotlight_color); }
+	.index_contents_list .item.rnd .img::after { background-color:var(--rnd_color); }
+	.index_contents_list .item.collab .img::after { background-color:var(--collab_color); }
+	.index_contents_list .item.activity .img::after { background-color:var(--activity_color); }
+	.index_contents_list .item.special .img::after { background-color:var(--special_color); }
+	.index_contents_list .item.outlook .img::after { background-color:var(--outlook_color); }
+.index_contents_list .item .img a { display:block; aspect-ratio: 8 / 5; background-size:cover; text-decoration:none; }
+.index_contents_list .item .img a:hover, .index_contents_list .item .img a:focus { opacity:0.75; }
 .index_contents_list .item .cont { padding:20px 10px 0 10px; }
 .index_contents_list .item .title a { display:block; color:#333; font-size:1.75rem; font-weight:600; text-decoration:none; line-height:1.375em; }
 .index_contents_list .item.feature .title a:hover, .index_contents_list .item.feature .title a:focus { color:var(--feature_color); }
@@ -141,7 +151,7 @@
 .index_contents_list .item.special .title a:hover, .index_contents_list .item.special .title a:focus { color:var(--special_color); }
 .index_contents_list .item.outlook .title a:hover, .index_contents_list .item.outlook .title a:focus { color:var(--outlook_color); }
 .index_contents_list .item .desc { 
-	margin-top:20px; color:#666; font-size:1.0625rem; line-height:1.75em;
+	margin-top:20px; color:#666; font-family:'Source Sans 3', sans-serif; font-size:1.0625rem; line-height:1.75em; letter-spacing:0;
 	-webkit-line-clamp:3; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-box-orient:vertical; 
 	}
 

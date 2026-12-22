@@ -1,39 +1,57 @@
 @charset "utf-8";
 
-/*----------------------------------------------------------------------*/
-/*for PDF 輸出用*/
-/*PDF輸出似乎對於display:flex的支援度低，請改用float:left搭配clear:left使用*/
-/*因為客戶對於版面較要求，請適當加上break-inside:avoid以避免PDF輸出造成物件的裁切，特別是圖片*/
 #Header, #Footer, #ColumnLeft, 
-.IndexCoverStory .other_issues,
+.IndexCoverStory .other_issues, .IndexCoverStory .btn_sub,
 .BtnTop, .prevNextLink, .ContactUs, .RelatedArticles, .InThisIssue,
-.XmdocMsgCont .text_wrap_img .media_wrap a::after { display:none; }
+.XmdocMsgCont .text_wrap_img .media_wrap a::before { display:none; }
 #Content > div, #ColumnCenter { max-width:none !important; }
 
-.IndexCoverStory .img { width:35%; }
-.IndexCoverStory .cont { width:65%; padding-left:30px; }
-.IndexCoverStory .cover_line h2 { font-size:2.25rem; }
-.IndexCoverStory .cover_story { font-size:1rem; }
 
-.index_contents_list .item { float:left; width:33.3333%; break-inside:avoid; }
+/*----------------------------------------------------------------------*/
+/* 首頁 */
+.IndexSection { padding-left:0; padding-right:0; }
+
+/* 封面故事 */
+.IndexCoverStory { padding-top:20px; padding-bottom:20px; }
+.IndexCoverStory > div { display:flex; justify-content:space-between; }
+.IndexCoverStory .img { width:35%; align-self:flex-start; }
+.IndexCoverStory .cont { width:65%; padding-left:30px; display:block; }
+.IndexCoverStory .cont .lower { margin-top:0; }
+.IndexCoverStory .cover_line { margin-top:10px; }
+.IndexCoverStory .cover_line h2 { font-size:2.25rem; }
+.IndexCoverStory .cover_story { margin-top:20px; padding-top:10px; font-size:1rem; }
+
+/* 當期文章 */
+.IndexContents { padding-top:20px; padding-bottom:0; }
+
+.index_contents_list { margin-left:-10px; margin-right:-10px; }
+.index_contents_list .item { float:left; width:33.3333%; break-inside:avoid; margin-top:20px;padding-left:10px; padding-right:10px; }
 .index_contents_list .item:nth-child(3n + 4) { clear:left; }
-.index_contents_list .item:nth-child(-n + 3) { margin-top:2.25vw; }
+.index_contents_list .item:nth-child(-n + 3) { margin-top:20px; }
+.index_contents_list .item .img { margin-top:5px; -webkit-print-color-adjust:exact; }
+.index_contents_list .item .img::before { width:3px; }
 .index_contents_list .item .cont { padding:10px 0 0 0; }
-.index_contents_list .item .title a { font-size:1.25rem; }
+.index_contents_list .item .title a { font-size:1.125rem; }
 .index_contents_list .item .desc { margin-top:5px; font-size:0.875rem; }
 
-#Content { padding-top:20px; }
+
+/*----------------------------------------------------------------------*/
+/* Content */
+#Content { padding:0 !important; }
 #ColumnCenter { padding-right:0 !important; }
 
+
+/*----------------------------------------------------------------------*/
+/* 文章 */
 .ArticleContent { border-bottom:0; }
-.ArticleTitle { font-size:2.25rem; }
-.ArticleTitle .subtitle { font-size:1.375rem; }
-.XmdocMsgCont { font-size:1.125rem; }
-.XmdocMsgCont .section_title { font-size:1.625rem; }
-.XmdocMsgCont .text_wrap_img {  }
+.ArticleTitle { font-size:2rem; }
+.ArticleTitle .subtitle { font-size:1.25rem; }
+.XmdocMsgCont { font-size:1rem; }
+.XmdocMsgCont .section_title { font-size:1.375rem; }
+.XmdocMsgCont .text_wrap_img.align_center { max-width:600px; margin-left:auto; margin-right:auto; }
 .XmdocMsgCont .text_wrap_img .text_wrap .title { font-size:1.25rem; }
 .XmdocMsgCont .text_wrap_img .text_wrap .source { font-size:0.875rem; }
-.XmdocMsgCont .text_wrap_img figcaption { font-size:0.875rem; }
+.XmdocMsgCont .text_wrap_img figcaption { font-size:0.8125rem; }
 .XmdocMsgCont .text_wrap_img.gallery .img_wrap figure { float:left; padding-left:5px; padding-right:5px; }
 	.XmdocMsgCont .text_wrap_img.gallery.img-3pic .img_wrap figure { width:33.3333%; }
 	.XmdocMsgCont .text_wrap_img.gallery.img-4pic .img_wrap figure { width:25%; }
@@ -43,10 +61,66 @@
 .XmdocMsgCont .text_wrap_img.align_left .img_wrap { max-width:36%; }
 .XmdocMsgCont .text_wrap_img.align_right { break-inside:avoid; }
 .XmdocMsgCont .text_wrap_img.align_right .img_wrap { max-width:36%; }
-.XmdocMsgCont .intro_section .title { font-size:1.375rem; }
-.XmdocMsgCont .contents_menu dt { font-size:1.375rem; }
 
-.related_sites_grid { grid-template-columns:1fr 1fr 1fr; }
-.related_sites_grid a { max-width:200px; height:80px; }
-.office_grid .world_map { min-height:100px; aspect-ratio:2; }
-.related_sites { margin-top:20px; }
+.XmdocMsgCont .text_wrap_img.align_left .img_wrap + *, .XmdocMsgCont .text_wrap_img.align_right .img_wrap + * { margin-top:0; }
+.XmdocMsgCont .text_wrap_img.align_left .img_wrap { margin-right:10px; }
+.XmdocMsgCont .text_wrap_img.align_right .img_wrap { margin-left:10px; }
+
+.XmdocMsgCont .text_wrap_img.align_left .text_wrap + *, .XmdocMsgCont .text_wrap_img.align_right .text_wrap + * { margin-top:0; }
+.XmdocMsgCont .text_wrap_img.align_left .text_wrap { margin-right:10px; }
+.XmdocMsgCont .text_wrap_img.align_right .text_wrap { margin-left:10px; }
+
+.XmdocMsgCont .text_wrap_img.gallery .img_wrap figure { padding:10px 0; }
+.XmdocMsgCont .text_wrap_img.gallery.img-2pic .img_wrap figure { width:calc((100% - 20px) / 2); }
+.XmdocMsgCont .text_wrap_img.gallery.img-3pic .img_wrap figure { width:calc((100% - 40px) / 3); }
+.XmdocMsgCont .text_wrap_img.gallery.img-4pic .img_wrap figure { width:calc((100% - 60px) / 4); }
+.XmdocMsgCont .text_wrap_img.gallery.img-5pic .img_wrap figure { width:calc((100% - 40px) / 5); }
+.XmdocMsgCont .text_wrap_img.gallery .img_wrap figure:first-child { padding:0 0 10px; }
+
+.XmdocMsgCont .intro_section { padding:15px 10px; -webkit-print-color-adjust:exact; }
+.XmdocMsgCont .intro_section .title { font-size:1.25rem; -webkit-print-color-adjust:exact; }
+.XmdocMsgCont .intro_section .title .icon::before { -webkit-print-color-adjust:exact; }
+
+.XmdocMsgCont .contents_menu dt { font-size:1.25rem; }
+.XmdocMsgCont .contents_menu .text { font-size:1rem; } 
+.XmdocMsgCont .contents_menu.reverse .text { font-size:1.125rem; } 
+.XmdocMsgCont .contents_menu li, .XmdocMsgCont .contents_menu dd { margin-bottom:10px; }
+	.XmdocMsgCont .contents_menu li:last-child, .XmdocMsgCont .contents_menu dd:last-child { margin-bottom:0; }
+.XmdocMsgCont .contents_menu a { padding:15px 20px 15px 60px; }
+.XmdocMsgCont .contents_menu a::after { 
+	content:''; display:block; position:absolute; top:0; left:0; width:50px; height:100%; 
+	transform:skewX(-20deg); transform-origin:top; z-index:-2; transition:var(--DFLT_trans); -webkit-print-color-adjust:exact;
+	}
+	.feature .XmdocMsgCont .contents_menu a::after { background-color:var(--feature_color); }
+	.spotlight .XmdocMsgCont .contents_menu a::after { background-color:var(--spotlight_color); }
+	.rnd .XmdocMsgCont .contents_menu a::after { background-color:var(--rnd_color); }
+	.collab .XmdocMsgCont .contents_menu a::after { background-color:var(--collab_color); }
+	.activity .XmdocMsgCont .contents_menu a::after { background-color:var(--activity_color); }
+	.special .XmdocMsgCont .contents_menu a::after { background-color:var(--special_color); }
+	.outlook .XmdocMsgCont .contents_menu a::after { background-color:var(--outlook_color); }
+
+.XmdocMsgCont .contents_menu.reverse a { padding:15px 60px 15px 20px; }
+.XmdocMsgCont .contents_menu.reverse a::after { left:auto; right:0; transform-origin:bottom; }
+.XmdocMsgCont .contents_menu.reverse a::before { background:linear-gradient(to left, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 1) 100%); }
+
+.XmdocMsgCont .contents_menu .medal { -webkit-print-color-adjust:exact; }
+
+
+/*----------------------------------------------------------------------*/
+/* About Us */
+.editorial_team { padding:10px 15px; -webkit-print-color-adjust:exact; }
+.about_us_photo { -webkit-print-color-adjust:exact; }
+.office_title { -webkit-print-color-adjust:exact; }
+.office_flag { -webkit-print-color-adjust:exact; }
+.office_grid .world_map { display:none; }
+.related_sites { margin-top:30px; }
+.related_sites_grid { grid-template-columns:1fr 1fr 1fr; align-items:center; gap:20px; padding:0 20px; }
+.related_sites_grid a { -webkit-print-color-adjust:exact; }
+
+
+/*----------------------------------------------------------------------*/
+/* Sitemap */
+.SiteMap .menu_list a::before { display:none; }
+.SiteMap .menu_list > li > a, .SiteMap .menu_list > li > span { padding:10px; font-size:1.375rem; -webkit-print-color-adjust:exact; }
+.SiteMap .menu_list ul a { padding:10px; font-size:1rem; }
+
