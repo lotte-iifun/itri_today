@@ -1,0 +1,317 @@
+/* =========================================================
+   1. 色票（依 design guide）
+   ========================================================= */
+:root {
+  --rice: #F3F0DE;      /* 暖米白 */
+  --green: #07564B;     /* 法鼓綠 */
+  --ink: #06443C;       /* 松墨綠 */
+  --jade: #B7C9BE;      /* 玉青 */
+  --mint: #D5E2CF;      /* 若綠 */
+  --gold: #B49A42;      /* 古金 */
+  --pink: #D98A91;      /* 蓮粉 */
+  --serif: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", PMingLiU, serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { overflow-x: hidden; }
+.home { overflow-x: clip; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh; min-height: 100svh;
+  font-family: var(--serif);
+  color: var(--ink);
+  background: url("../images/paper.webp") repeat, var(--rice);
+  background-blend-mode: multiply;
+  overflow-x: hidden;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* =========================================================
+   2. 背景：遠山、水面、花瓣
+   ========================================================= */
+.scenery { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.mountains { position: absolute; left: 0; bottom: 24%; width: 100%; height: 26%; opacity: .8; }
+.water {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 24.2%;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 17px, rgba(255,255,255,.35) 18px 19px),
+    linear-gradient(#d5e2cf, #b7c9be);
+}
+.petals { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+.petals i {
+  position: absolute; top: -20px; width: 10px; height: 14px;
+  background: var(--pink); border-radius: 80% 0 80% 0; opacity: .7;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  to { transform: translate(-80px, 110vh) rotate(540deg); }
+}
+
+/* =========================================================
+   3. 版面：桌機為左文右動畫
+   ========================================================= */
+.tools { position: absolute; top: 16px; right: 20px; display: flex; gap: 8px; z-index: 10; }
+.tools button, .links button, .born-tabs button {
+  background: rgba(255,253,244,.85);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 8px 18px;
+  min-height: 40px;
+  transition: background .3s, color .3s;
+}
+.tools button:hover, .links button:hover, .born-tabs button:hover { background: var(--mint); }
+
+.home {
+  display: grid;
+  grid-template-columns: minmax(300px, 420px) minmax(0, 1fr);
+  grid-template-areas: "brand anim" "menu anim" "stats anim";
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  column-gap: clamp(16px, 4vw, 64px);
+  max-width: 1360px;
+  min-height: 100vh; min-height: 100svh;
+  margin: 0 auto;
+  padding: 64px clamp(16px, 4vw, 48px) 24px;
+}
+
+.brand { grid-area: brand; }
+.brand h1 { font-size: clamp(72px, 9vw, 128px); line-height: 1.1; letter-spacing: .08em; color: var(--ink); }
+.brand p { font-size: 18px; letter-spacing: .2em; color: #6f5d1f; margin-bottom: 28px; }
+
+.menu { grid-area: menu; display: grid; gap: 12px; }
+.cta {
+  display: flex; align-items: center; gap: 14px;
+  width: 100%; padding: 14px 20px; text-align: left;
+  border-radius: 8px; border: 1.5px solid;
+  transition: transform .25s, box-shadow .25s;
+}
+.cta:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(6,68,60,.2); }
+.cta svg { width: 40px; height: 30px; flex: none; }
+.cta span { flex: 1; display: grid; }
+.cta b { font-size: 22px; letter-spacing: .06em; }
+.cta small { font-size: 14px; }
+.cta em { font-style: normal; font-size: 22px; }
+.cta.primary { background: var(--green); border-color: var(--green); color: #fffaf0; }
+.cta.primary svg, .cta.primary em { color: #e3cc7d; }
+.cta.secondary { background: rgba(255,253,244,.9); border-color: var(--gold); color: #6f5d1f; }
+.links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+.stats { grid-area: stats; display: flex; gap: 28px; margin-top: 36px; }
+.stats dt { font-size: 13px; }
+.stats dd { font-size: 30px; font-weight: 700; color: var(--green); font-variant-numeric: tabular-nums; }
+
+/* =========================================================
+   4. 動畫舞台 #idHomeBornAnim
+      舞台固定比例 1000 x 860，子元件全部用百分比定位，
+      因此任何螢幕寬度都會等比例縮放。
+   ========================================================= */
+#idHomeBornAnim { grid-area: anim; align-self: center; text-align: center; min-width: 0; }
+
+.born-stage {
+  position: relative;
+  width: min(100%, calc((100vh - 260px) * 1000 / 860));
+  min-width: min(100%, 420px);
+  aspect-ratio: 1000 / 860;
+  margin: 0 auto;
+}
+
+/* ---- 場景切換：淡入淡出 ---- */
+.scene {
+  position: absolute; inset: 0;
+  opacity: 0; visibility: hidden;
+  transition: opacity 1.4s ease, visibility 0s 1.4s;   /* 淡出完才隱藏 */
+}
+.scene.is-active { opacity: 1; visibility: visible; transition: opacity 1.4s ease; }
+.scene img, .scene div { position: absolute; display: block; }
+
+/* ---- 共用位置 ---- */
+.lotus { left: 16%; bottom: 2.3%; width: 68%; }
+.baby.stand { left: 35%; top: 17.4%; width: 30%; }
+.baby.sit   { left: 33.5%; top: 16%; width: 33%; }
+
+/* 光暈與光芒：以太子頭部為中心 (50%, 40%) */
+.halo { left: 50%; top: 40%; translate: -50% -50%; }
+.halo.rays { width: 80%; }
+.halo.sun  { width: 62%; }
+.halo.ring { width: 70%; }
+.scene-awake .ring, .scene-awake .rays { top: 35%; }
+
+/* ---------------------------------------------------------
+   第一幕：太子誕生
+   轉換順序：水波 → 蓮花浮現 → 光暈亮起 → 太子升起淡入 → 光芒展開
+   --------------------------------------------------------- */
+.scene-birth.is-active .lotus { animation: bloom 1.6s .1s both; }
+.scene-birth.is-active .sun   { animation: fadeGrow 2s .8s both, breathe 3.5s 2.8s ease-in-out infinite; }
+.scene-birth.is-active .baby  { animation: rise 2.2s 1.2s both, float 4s 3.4s ease-in-out infinite; }
+.scene-birth.is-active .rays  { animation: fadeGrow 1.8s 2.6s both, twinkle 2.4s 4.4s ease-in-out infinite; }
+
+/* 水面漣漪 */
+.ripple { left: 16%; right: 16%; bottom: 1%; height: 18%; }
+.ripple i { position: absolute; inset: 0; border: 2px solid #6fa9cf; border-radius: 50%; opacity: 0; }
+.is-active .ripple i { animation: ripple 3.6s ease-out infinite; }
+.is-active .ripple i:nth-child(2) { animation-delay: 1.2s; }
+.is-active .ripple i:nth-child(3) { animation-delay: 2.4s; }
+
+/* ---------------------------------------------------------
+   第二幕：七步蓮花（步伐由 JS 控制）
+   --------------------------------------------------------- */
+.scene-steps .sun { width: 80%; top: 46%; opacity: .55; }
+#idStepLotus { position: static !important; }
+.step-lotus {
+  translate: -50% -100%;
+  opacity: 0; scale: .2;
+  transform-origin: 50% 100%;
+  transition: opacity .6s ease, scale .7s cubic-bezier(.2,1.5,.4,1);
+}
+.step-lotus.is-bloom { opacity: 1; scale: 1; }
+.walker { width: 25%; translate: -50% -100%; transform-origin: 50% 100%; z-index: 3; }
+.pad { opacity: .9; }
+.pad.p1 { width: 14%; left: 1%;  top: 88%; }
+.pad.p2 { width: 13%; left: 44%; top: 90%; }
+.pad.p3 { width: 10%; left: 84%; top: 57%; }
+
+/* ---------------------------------------------------------
+   第三幕：光芒擴散
+   轉換順序：太子放光 → 雙層光芒反向旋轉 → 光環一圈圈向外擴散
+   --------------------------------------------------------- */
+.burst {
+  left: -15%; top: -18%; width: 130%; aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(255,214,90,.75), rgba(255,224,130,.3) 38%, transparent 68%);
+}
+.scene-light.is-active .burst { animation: burst 5.5s ease-out both; }
+.scene-light.is-active .sun   { animation: breathe 2.4s ease-in-out infinite; }
+.scene-light.is-active .rays  { animation: spread 5s ease-out both; }
+.scene-light.is-active .rays.r2 { animation: spreadBack 6s .6s ease-out both; }
+.waves { left: 50%; top: 40%; width: 100%; height: 0; translate: -50% 0; }
+.waves i {
+  left: 50%; top: 0; width: 40%; aspect-ratio: 1; translate: -50% -50%;
+  border: 3px solid #f2c34e; border-radius: 50%; opacity: 0;
+}
+.is-active .waves i { animation: wave 3.2s ease-out infinite; }
+.is-active .waves i:nth-child(2) { animation-delay: .8s; }
+.is-active .waves i:nth-child(3) { animation-delay: 1.6s; }
+.is-active .waves i:nth-child(4) { animation-delay: 2.4s; }
+
+/* ---------------------------------------------------------
+   第四幕：覺醒之光
+   轉換順序：蓮花轉為深粉 → 太子靜坐淡入 → 圓光緩緩成形
+   --------------------------------------------------------- */
+.scene-awake .rays { width: 92%; opacity: .5; }
+.scene-awake.is-active .lotus { animation: bloom 1.6s both; }
+.scene-awake.is-active .baby  { animation: fadeIn 2s .5s both, float 6s 2.5s ease-in-out infinite; }
+.scene-awake.is-active .ring  { animation: fadeGrow 2.6s 1.2s both, breathe 5s 3.8s ease-in-out infinite; }
+.scene-awake.is-active .rays  { animation: fadeIn 3s 2s both, spin 60s linear infinite; }
+
+/* 金色光點（由 JS 產生） */
+.sparks { position: absolute; inset: 0; pointer-events: none; }
+.sparks i {
+  position: absolute; width: 8px; height: 8px; border-radius: 50%;
+  background: #f4c542; box-shadow: 0 0 10px 3px rgba(255,205,70,.7);
+  opacity: 0; animation: spark 4s ease-in-out infinite;
+}
+
+/* 幕名與切換鈕 */
+.born-caption, .born-tabs { position: relative; z-index: 4; }
+.born-caption { font-size: 19px; font-weight: 700; letter-spacing: .12em; margin: 10px 0; min-height: 1.6em; }
+.born-tabs { display: flex; justify-content: center; gap: 8px; }
+.born-tabs button.is-on { background: var(--green); border-color: var(--green); color: #fffaf0; }
+
+/* =========================================================
+   5. Keyframes
+   （位移一律用 translate / scale / rotate，避免互相覆蓋）
+   ========================================================= */
+@keyframes fadeIn   { from { opacity: 0; } }
+@keyframes fadeGrow { from { opacity: 0; scale: .4; } }
+@keyframes bloom    { from { opacity: 0; scale: .6; } }
+@keyframes rise     { from { opacity: 0; translate: 0 18%; scale: .75; } }
+@keyframes float    { 50% { translate: 0 -2%; } }
+@keyframes breathe  { 50% { scale: 1.07; } }
+@keyframes twinkle  { 50% { scale: 1.05; opacity: .65; } }
+@keyframes spin     { to { rotate: 360deg; } }
+@keyframes ripple   { 0% { scale: .5; opacity: .8; } 100% { scale: 1.3; opacity: 0; } }
+@keyframes burst    { from { scale: .2; opacity: 0; } 60% { opacity: 1; } }
+@keyframes spread     { from { scale: .5; opacity: 0; rotate: -25deg; } to { scale: 1.08; opacity: 1; rotate: 8deg; } }
+@keyframes spreadBack { from { scale: .6; opacity: 0; rotate: 30deg; }  to { scale: 1.4; opacity: .5; rotate: 0deg; } }
+@keyframes wave     { 0% { scale: .5; opacity: .9; } 100% { scale: 2.6; opacity: 0; } }
+@keyframes spark    { 0% { opacity: 0; translate: 0 20px; } 50% { opacity: 1; } 100% { opacity: 0; translate: 0 -40px; } }
+
+/* 暫停 */
+.is-paused .born-stage *, .is-paused .petals i { animation-play-state: paused !important; }
+
+/* =========================================================
+   6. 對話框
+   ========================================================= */
+dialog {
+  margin: auto; width: min(90vw, 420px); padding: 28px;
+  border: 1px solid var(--gold); border-radius: 12px;
+  background: var(--rice); color: var(--ink); font-family: var(--serif);
+}
+dialog::backdrop { background: rgba(6,68,60,.45); }
+dialog h2 { margin-bottom: 12px; }
+dialog p { line-height: 1.8; }
+dialog label { display: flex; gap: 8px; padding: 8px 0; }
+dialog input { width: 18px; accent-color: var(--green); }
+dialog form { text-align: right; margin-top: 18px; }
+dialog form button { background: var(--green); color: #fffaf0; border: 0; border-radius: 6px; padding: 8px 24px; }
+
+/* =========================================================
+   7. RWD：平板直式與手機（單欄：標題 → 動畫 → 按鈕 → 統計）
+   ========================================================= */
+@media (max-width: 860px) {
+  .home {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "brand" "anim" "menu" "stats";
+    align-content: start;
+    max-width: 560px;
+    padding: 64px 16px calc(24px + env(safe-area-inset-bottom));
+  }
+  .brand { text-align: center; }
+  .brand h1 { font-size: 64px; }
+  .brand p { font-size: 16px; margin-bottom: 8px; }
+  .born-stage { width: 100%; min-width: 0; }
+  #idHomeBornAnim { margin-bottom: 20px; }
+  .born-caption { font-size: 17px; }
+  .born-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .born-tabs button { padding: 8px 2px; font-size: 14px; }
+  .stats { justify-content: space-around; gap: 8px; margin-top: 24px; text-align: center; }
+  .stats dd { font-size: 24px; }
+  .tools { top: 10px; right: 12px; }
+  .mountains { bottom: 20%; height: 16%; }
+}
+
+/* 手機橫向：高度不足時讓頁面可捲動 */
+@media (min-width: 861px) and (max-height: 600px) {
+  .born-stage { min-width: 340px; }
+  .brand h1 { font-size: 72px; }
+  .brand p, .stats { margin-bottom: 8px; margin-top: 8px; }
+}
+
+/* 使用者偏好減少動態：保留淡入淡出，停用位移與縮放 */
+@media (prefers-reduced-motion: reduce) {
+  .born-stage *, .born-stage .scene * { animation: none !important; }
+  .petals, .sparks, .waves, .ripple { display: none; }
+}
+
+/* =========================================================
+   8. 水彩版素材的尺寸微調
+      新圖比例不同（蓮花含倒影、有中央蓮台），只改位置與大小
+   ========================================================= */
+.lotus      { left: 17%; bottom: 0; width: 66%; }
+.baby.stand { left: 38%; top: 7.5%; width: 24%; }
+.baby.sit   { left: 34%; top: 10%; width: 32%; }
+.halo       { top: 32%; }
+.halo.rays  { width: 76%; }
+.halo.sun   { width: 72%; }
+.scene-awake .ring, .scene-awake .rays { top: 29%; }
+.scene-steps .sun { top: 46%; width: 86%; opacity: .7; }
+.waves      { top: 32%; }
+.burst      { top: -26%; }
+.walker     { width: 23%; translate: -50% -118%; }  /* 讓腳踩在蓮台上 */
+.step-lotus.is-bloom { scale: .9; }              /* 蓮花之間留一點水面 */
+.walker     { translate: -50% -115%; }
+.pad.p1     { left: 0;   top: 91%; }
+.pad.p2     { left: 43%; top: 93%; }
+.pad.p3     { left: 85%; top: 92%; }
+.brand      { position: relative; z-index: 4; }  /* 光暈不蓋住標語 */

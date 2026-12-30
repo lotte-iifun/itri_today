@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>線上浴佛｜首頁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 背景裝飾：遠山、水面、飄落花瓣 -->
+  <div class="scenery" aria-hidden="true">
+    <svg class="mountains" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path fill="#D5E2CF" d="M0 190 C160 120 260 90 390 160 C520 225 620 120 760 140 C900 160 960 60 1110 90 C1240 115 1330 180 1440 130 V320 H0Z"/>
+      <path fill="#B7C9BE" opacity=".75" d="M0 250 C140 190 280 200 420 240 C600 290 700 180 880 210 C1040 238 1180 150 1440 225 V320 H0Z"/>
+    </svg>
+    <div class="water"></div>
+  </div>
+  <div class="petals" id="idPetals" aria-hidden="true"></div>
+
+  <!-- 右上角工具列 -->
+  <nav class="tools">
+    <button type="button" id="idBtnPause" aria-pressed="false">暫停動畫</button>
+    <button type="button" data-dialog="settings">設定</button>
+  </nav>
+
+  <main class="home">
+
+    <header class="brand">
+      <h1>浴佛</h1>
+      <p>淨心・祈福・覺悟</p>
+    </header>
+
+    <!-- ========== 悉達多太子誕生動畫 ========== -->
+    <div id="idHomeBornAnim">
+      <div class="born-stage" role="img" aria-label="悉達多太子誕生動畫">
+
+        <!-- 第一幕：太子誕生 -->
+        <section class="scene scene-birth is-active" data-scene="0">
+          <img class="halo rays"  src="images/glow-rays.webp" alt="">
+          <img class="halo sun"   src="images/glow-sun.webp"  alt="">
+          <div class="ripple"><i></i><i></i><i></i></div>
+          <img class="lotus"       src="images/lotus-pink.webp" alt="">
+          <img class="baby stand"  src="images/baby-stand.webp" alt="">
+          <img class="lotus front" src="images/lotus-pink-front.webp" alt="">
+        </section>
+
+        <!-- 第二幕：七步蓮花（蓮花由 JS 產生） -->
+        <section class="scene scene-steps" data-scene="1">
+          <img class="halo sun" src="images/glow-sun.webp" alt="">
+          <img class="pad p1" src="images/pad-a.webp" alt="">
+          <img class="pad p2" src="images/pad-b.webp" alt="">
+          <img class="pad p3" src="images/pad-b.webp" alt="">
+          <div id="idStepLotus"></div>
+          <img class="walker" id="idWalker" src="images/baby-walk.webp" alt="">
+        </section>
+
+        <!-- 第三幕：光芒擴散 -->
+        <section class="scene scene-light" data-scene="2">
+          <div class="burst"></div>
+          <img class="halo rays r2" src="images/glow-rays.webp" alt="">
+          <img class="halo rays"    src="images/glow-rays.webp" alt="">
+          <img class="halo sun"     src="images/glow-sun.webp"  alt="">
+          <div class="waves"><i></i><i></i><i></i><i></i></div>
+          <img class="lotus"       src="images/lotus-pink.webp" alt="">
+          <img class="baby stand"  src="images/baby-stand.webp" alt="">
+          <img class="lotus front" src="images/lotus-pink-front.webp" alt="">
+        </section>
+
+        <!-- 第四幕：覺醒之光 -->
+        <section class="scene scene-awake" data-scene="3">
+          <img class="halo rays" src="images/glow-rays.webp" alt="">
+          <img class="halo ring" src="images/glow-ring.webp" alt="">
+          <div class="ripple"><i></i><i></i><i></i></div>
+          <img class="lotus"       src="images/lotus-rose.webp" alt="">
+          <img class="baby sit"    src="images/baby-sit.webp" alt="">
+          <img class="lotus front" src="images/lotus-rose-front.webp" alt="">
+        </section>
+
+        <div class="sparks" id="idSparks"></div>
+      </div>
+
+      <p class="born-caption" id="idCaption">悉達多太子誕生</p>
+      <div class="born-tabs">
+        <button type="button" data-go="0" class="is-on">太子誕生</button>
+        <button type="button" data-go="1">七步蓮花</button>
+        <button type="button" data-go="2">光芒擴散</button>
+        <button type="button" data-go="3">覺醒之光</button>
+      </div>
+    </div>
+
+    <nav class="menu">
+      <button type="button" class="cta primary" data-dialog="ritual">
+        <svg><use href="#icoLotus"/></svg>
+        <span><b>配合儀軌浴佛</b><small>完整儀軌流程，逐步引導</small></span>
+        <em>→</em>
+      </button>
+      <button type="button" class="cta secondary" data-dialog="simple">
+        <svg><use href="#icoLotus"/></svg>
+        <span><b>單純浴佛</b><small>簡單浴佛流程，快速參與</small></span>
+        <em>→</em>
+      </button>
+      <div class="links">
+        <button type="button" data-dialog="about">浴佛簡介</button>
+        <button type="button" data-dialog="meaning">浴佛意義</button>
+        <button type="button" data-dialog="settings">設定</button>
+      </div>
+    </nav>
+
+    <!-- 統計數字為示意資料，串接後端時請依 id 更新 -->
+    <dl class="stats">
+      <div><dt>累計發願數</dt><dd id="idStatVow">12,348</dd></div>
+      <div><dt>累計供養數</dt><dd id="idStatOffer">8,623</dd></div>
+      <div><dt>累計參與人次</dt><dd id="idStatJoin">23,113</dd></div>
+    </dl>
+  </main>
+
+  <dialog id="idDialog">
+    <h2 id="idDialogTitle"></h2>
+    <p id="idDialogText"></p>
+    <div id="idSettings" hidden>
+      <label><input type="checkbox" id="idOptPetals" checked> 顯示飄落花瓣</label>
+      <label><input type="checkbox" id="idOptAuto" checked> 自動輪播四幕</label>
+    </div>
+    <form method="dialog"><button>關閉</button></form>
+  </dialog>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icoLotus" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <path d="M24 3c7 7 9 17 0 28C15 20 17 10 24 3Z"/>
+      <path d="M24 31C13 31 7 23 8 11c9 2 15 9 16 20Zm0 0c11 0 17-8 16-20-9 2-15 9-16 20Z"/>
+      <path d="M24 32C15 35 6 31 2 23c6-2 11-1 14 1m8 8c9 3 18-1 22-9-6-2-11-1-14 1"/>
+    </symbol>
+  </svg>
+
+  <script src="js/born-anim.js"></script>
+</body>
+</html>
